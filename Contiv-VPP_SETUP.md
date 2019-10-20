@@ -15,7 +15,9 @@ $ lsmod |grep pci
 vfio_pci               49152  0
 vfio_virqfd            16384  1 vfio_pci
 vfio_iommu_type1       24576  0
-vfio                   40960  2 vfio_iommu_type1,vfio_pci```
+vfio                   40960  2 vfio_iommu_type1,vfio_pci
+```
+
 Determining network adapter that vpp to use
 
 ```$ sudo lshw -class network -businfo
