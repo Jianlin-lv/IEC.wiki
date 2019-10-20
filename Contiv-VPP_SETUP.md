@@ -38,7 +38,7 @@ The script dpdk-devbind.py in [DPDK][2] repo.
 ### Automation deployment
 As a minimum requirement 3 nodes are needed:jumpserver, master node and worker node. The two kinds nodes are configed by different script.
 * Modify default network solution
-```
+```diff
 --- a/src/foundation/scripts/config
 +++ b/src/foundation/scripts/config
 @@ -30,7 +30,7 @@ K8S_WORKER_GROUP=(
@@ -52,7 +52,7 @@ As a minimum requirement 3 nodes are needed:jumpserver, master node and worker n
 ```
 * Master node configuration
 Initialize DEV_NAME for master node
-```
+```diff
 --- a/src/foundation/scripts/setup-cni.sh
 +++ b/src/foundation/scripts/setup-cni.sh
 @@ -11,7 +11,7 @@ fi
@@ -146,4 +146,3 @@ rm -rf /var/etcd/contiv-data
 [4]: http://macchiatobin.net
 [5]: https://github.com/MarvellEmbeddedProcessors/musdk-marvell
 [6]: https://github.com/FDio/vpp/blob/master/src/plugins/marvell/README.md
-
