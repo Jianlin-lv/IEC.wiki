@@ -4,16 +4,20 @@ This document describes how to deployment IEC platform with Contiv-VPP networkin
 IEC type2 deploy on large and powerful business servers.The main installation steps as following:
 ### Setting up DPDK
 ALL port that are to be used by an DPDK aplication must be bound to the uio_pci_generic, igb_uio or vfio-pci module before the application is run, more detail info please refer [DPDK DOC][1].
+
 The following guide will use vfio-pci.
 Load kernel module
+
 ```$ sudo modprobe vfio-pci```
 Verify that PCI driver has loaded successfully
-```$ lsmod |grep pci
+```
+$ lsmod |grep pci
 vfio_pci               49152  0
 vfio_virqfd            16384  1 vfio_pci
 vfio_iommu_type1       24576  0
 vfio                   40960  2 vfio_iommu_type1,vfio_pci```
 Determining network adapter that vpp to use
+
 ```$ sudo lshw -class network -businfo
 Bus info          Device       Class      Description
 ================================================
