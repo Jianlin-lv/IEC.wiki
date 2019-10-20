@@ -35,7 +35,7 @@ $ sudo ~/dpdk/usertools/dpdk-devbind.py --bind=vfio-pci enp137s0f1
 ```
 The script dpdk-devbind.py in [DPDK][2] repo.
 
-### automation deployment
+### Automation deployment
 As a minimum requirement 3 nodes are needed:jumpserver, master node and worker node. The two kinds nodes are configed by different script.
 * Modify default network solution
 ```
@@ -65,7 +65,7 @@ Initialize DEV_NAME for master node
 * Worker node configuration
 The same as master node, worker node need setting up DPDK and determining network adapter.
 Initialize DEV_NAME for  work node
-```
+```diff
 --- a/src/foundation/scripts/config
 +++ b/src/foundation/scripts/config
 @@ -42,4 +42,4 @@ KUBE_VERSION=1.13.0
@@ -87,9 +87,9 @@ for more details and information refer to[installation.instruction.rst][3]
 IEC type1 device is suitable for low power device.Now we choose [MACCHIATObin][4] board as the main hardware platform.
 ### Install MUSDK
 Marvell User-Space SDK ([MUSDK][5]) is a light-weight user-space I/O driver for Marvell's Embedded Networking SoC's, more detail info please refer [VPP Marvell plugin][6]
-### automation deployment
+### Automation deployment
 * Modify default yaml
-```
+```diff
 diff --git a/src/foundation/scripts/setup-cni.sh b/src/foundation/scripts/setup-cni.sh
 index d466831..6993006 100755
 --- a/src/foundation/scripts/setup-cni.sh
