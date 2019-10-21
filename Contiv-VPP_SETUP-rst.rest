@@ -21,8 +21,7 @@ Setting up DPDK
 
 ALL port that are to be used by an DPDK aplication must be bound to the
 uio\_pci\_generic, igb\_uio or vfio-pci module before the application is
-run, more detail info please refer `DPDK
-DOC`_.
+run, more detail info please refer `DPDK DOC`_.
 
 The following guide will use vfio-pci. Load kernel module
 
@@ -56,9 +55,7 @@ In this example, enp137s0f1 used by vpp and binding to kernel module:
 
     $ sudo ~/dpdk/usertools/dpdk-devbind.py --bind=vfio-pci enp137s0f1
 
-The script dpdk-devbind.py in
-`DPDK`_
-repo.
+The script dpdk-devbind.py in `DPDK`_ repo.
 
 Automation deployment
 ~~~~~~~~~~~~~~~~~~~~~
@@ -123,8 +120,7 @@ Simply start the installation script startup.sh on jumpserver:
 
     jenkins@jumpserver:~/iec/src/foundation/scripts$ ./startup.sh
 
-for more details and information refer to
-`installation.instruction.rst`_
+for more details and information refer to `installation.instruction.rst`_
 
 Setting up for IEC type1
 ------------------------
@@ -136,8 +132,7 @@ platform.
 Install MUSDK
 ~~~~~~~~~~~~~
 
-Marvell User-Space SDK
-(`MUSDK`_)
+Marvell User-Space SDK(`MUSDK`_)
 is a light-weight user-space I/O driver for Marvell's Embedded
 Networking SoC's, more detail info please refer `VPP Marvell plugin`_
 
