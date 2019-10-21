@@ -181,13 +181,13 @@ invok ./src/foundation/scripts/nginx.sh install nginx; to test if CNI enviroment
 
 ## Uninstalling Contiv-VPP
 
-To uninstall the network plugin itself, 
+To uninstall the network plugin for type2: 
 
 ```
 kubectl delete -f  ./iec/src/foundation/scripts/cni/contivpp/contiv-vpp.yaml
 ```
 
-or
+To uninstall the network plugin for type1: 
 
 ```
 kubectl delete -f  ./iec/src/foundation/scripts/cni/contivpp/contiv-vpp-macbin.yaml
