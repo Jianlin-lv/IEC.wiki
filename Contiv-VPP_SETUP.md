@@ -36,7 +36,7 @@ $ sudo ~/dpdk/usertools/dpdk-devbind.py --bind=vfio-pci enp137s0f1
 The script dpdk-devbind.py in [DPDK][2] repo.
 
 ### Automation deployment
-As a minimum requirement 3 nodes are needed:jumpserver, master node and worker node. The two kinds nodes are configed by different script.
+As a minimum requirement 3 nodes are needed: jumpserver, master node and worker node. The two kinds nodes are configured by different script.
 * Modify default network solution
 ```diff
 --- a/src/foundation/scripts/config
@@ -51,6 +51,7 @@ As a minimum requirement 3 nodes are needed:jumpserver, master node and worker n
  CNI_VERSION=0.6.0
 ```
 * Master node configuration
+
 Initialize DEV_NAME for master node
 ```diff
 --- a/src/foundation/scripts/setup-cni.sh
@@ -63,6 +64,7 @@ Initialize DEV_NAME for master node
 +DEV_NAME=${4:-enp137s0f1}
 ```
 * Worker node configuration
+
 The same as master node, worker node need setting up DPDK and determining network adapter.
 Initialize DEV_NAME for  work node
 ```diff
@@ -81,7 +83,7 @@ Simply start the installation script startup.sh on jumpserver:
 ```
 jenkins@jumpserver:~/iec/src/foundation/scripts$ ./startup.sh
 ```
-for more details and information refer to[installation.instruction.rst][3]
+for more details and information refer to [installation.instruction.rst][3]
 
 ## Setting up for IEC type1
 IEC type1 device is suitable for low power device.Now we choose [MACCHIATObin][4] board as the main hardware platform.
@@ -121,7 +123,7 @@ Simply start the installation script startup.sh on jumpserver:
 ```
 jenkins@jumpserver:~/iec/src/foundation/scripts$ ./startup.sh
 ```
-for more details and information refer to[installation.instruction.rst][3]
+for more details and information refer to [installation.instruction.rst][3]
 
 ## Deployment Verification
 invok ./src/foundation/scripts/nginx.sh install nginx; to test if CNI enviroment is ready.
