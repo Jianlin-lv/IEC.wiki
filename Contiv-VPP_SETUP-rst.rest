@@ -20,7 +20,7 @@ Setting up DPDK
 ~~~~~~~~~~~~~~~
 
 ALL port that are to be used by an DPDK aplication must be bound to the
-uio\_pci\_generic, igb\_uio or vfio-pci module before the application is
+uio_pci_generic, igb\_uio or vfio-pci module before the application is
 run, more detail info please refer `DPDK DOC`_.
 
 The following guide will use vfio-pci. Load kernel module
@@ -80,7 +80,7 @@ worker node. The two kinds nodes are configured by different script.
 
 -  Master node configuration
 
-Initialize DEV\_NAME for master node
+Initialize DEV_NAME for master node
 
 .. code:: diff
 
