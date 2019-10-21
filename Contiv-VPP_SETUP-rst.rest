@@ -20,7 +20,7 @@ Setting up DPDK
 ~~~~~~~~~~~~~~~
 
 ALL port that are to be used by an DPDK aplication must be bound to the
-uio_pci_generic, igb\_uio or vfio-pci module before the application is
+uio_pci_generic, igb_uio or vfio-pci module before the application is
 run, more detail info please refer `DPDK DOC`_.
 
 The following guide will use vfio-pci. Load kernel module
@@ -96,7 +96,7 @@ Initialize DEV_NAME for master node
 -  Worker node configuration
 
 The same as master node, worker node need setting up DPDK and
-determining network adapter. Initialize DEV\_NAME for work node
+determining network adapter. Initialize DEV_NAME for work node
 
 .. code:: diff
 
@@ -109,8 +109,8 @@ determining network adapter. Initialize DEV\_NAME for work node
     -DEV_NAME=()
     +DEV_NAME=([10.169.40.106]="enp137s0f0")
 
-DEV\_NAME is an associative array, list network interface device names
-used by contivpp. Use IP address of K8S\_WORKER\_GROUP as key.
+DEV_NAME is an associative array, list network interface device names
+used by contivpp. Use IP address of K8S_WORKER_GROUP as key.
 
 -  Launch setup
 
@@ -234,7 +234,7 @@ storage:
 .. All links go below this line
 .. _`DPDK DOC`: https://doc.dpdk.org/guides/linux_gsg/linux_drivers.html#binding-and-unbinding-network-ports-to-from-the-kernel-modules
 .. _`DPDK`: https://github.com/DPDK/dpdk/blob/master/usertools/dpdk-devbind.py
-.. _`installation.instruction.rst`: https://gerrit.akraino.org/r/gitweb?p=iec.git;a=blob;f=docs/release/installation/installation.instruction.rst;hb=HEAD
+.. _`installation.instruction.rst`: ./installation.instruction.rst
 .. _`MACCHIATObin`: http://macchiatobin.net
 .. _`MUSDK`: https://github.com/MarvellEmbeddedProcessors/musdk-marvell
 .. _`VPP Marvell plugin`: https://github.com/FDio/vpp/blob/master/src/plugins/marvell/README.md
