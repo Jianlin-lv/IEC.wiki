@@ -16,7 +16,9 @@ Load kernel module
 ```
 $ sudo modprobe vfio-pci
 ```
+
 Verify that PCI driver has loaded successfully
+
 ```
 $ lsmod |grep pci
 vfio_pci               49152  0
@@ -34,10 +36,13 @@ Bus info          Device       Class      Description
 pci@0000:89:00.0  enp137s0f0   network    Ethernet Controller X710 for 10GbE SFP+
 pci@0000:89:00.1  enp137s0f1   network    Ethernet Controller X710 for 10GbE SFP+
 ```
+
 In this example, enp137s0f1 used by vpp and binding to kernel module:
+
 ```
 $ sudo ~/dpdk/usertools/dpdk-devbind.py --bind=vfio-pci enp137s0f1
 ```
+
 The script dpdk-devbind.py in [DPDK][2] repo.
 
 ### Automation deployment
@@ -62,6 +67,7 @@ As a minimum requirement 3 nodes are needed: jumpserver, master node and worker 
 * Master node configuration
 
 Initialize DEV_NAME for master node
+
 ```diff
 --- a/src/foundation/scripts/setup-cni.sh
 +++ b/src/foundation/scripts/setup-cni.sh
@@ -77,6 +83,7 @@ Initialize DEV_NAME for master node
 
 The same as master node, worker node need setting up DPDK and determining network adapter.
 Initialize DEV_NAME for  work node
+
 ```diff
 --- a/src/foundation/scripts/config
 +++ b/src/foundation/scripts/config
@@ -87,14 +94,17 @@ Initialize DEV_NAME for  work node
 -DEV_NAME=()
 +DEV_NAME=([10.169.40.106]="enp137s0f0")
 ```
+
 DEV_NAME is an associative array, list network interface device names used by contivpp. Use IP address of K8S_WORKER_GROUP as key.
 
 * Launch setup
 
 Simply start the installation script startup.sh on jumpserver:
+
 ```
 jenkins@jumpserver:~/iec/src/foundation/scripts$ ./startup.sh
 ```
+
 for more details and information refer to [installation.instruction.rst][3]
 
 ## Setting up for IEC type1
@@ -127,6 +137,7 @@ index d466831..6993006 100755
 
 To configure a PP2 interface, MainVppInterface with the prefix mv-ppio- must be configured in the NodeConfig section of the deployment yaml. mv-ppio-X/Y is VPP interface name where X is PP2 device ID and Y is PPIO ID Interface needs to be assigned to MUSDK in FDT configuration and linux interface state must be up.
 Example configuration:
+
 ```
 ~/iec/src/foundation/scripts/cni/contivpp/contiv-vpp-macbin.yaml
     nodeConfig:
@@ -137,8 +148,10 @@ Example configuration:
       mainVppInterface:
         interfaceName: mv-ppio-0/0
 ```
+
 PP2 doesn't have any dependency on DPDK or DPDK plugin but it can work with DPDK plugin enabled or disabled.It is observed that performace is better around 30% when DPDK plugin is disabled.
 DPKD plugin can be disabled by adding following config to the contiv-vswitch.conf.
+
 ```diff
 --- a/src/foundation/scripts/cni/contivpp/contiv-vswitch.conf
 +++ b/src/foundation/scripts/cni/contivpp/contiv-vswitch.conf
@@ -155,9 +168,11 @@ DPKD plugin can be disabled by adding following config to the contiv-vswitch.con
 * Launch setup
 
 Simply start the installation script startup.sh on jumpserver:
+
 ```
 jenkins@jumpserver:~/iec/src/foundation/scripts$ ./startup.sh
 ```
+
 for more details and information refer to [installation.instruction.rst][3]
 
 ## Deployment Verification
@@ -167,15 +182,19 @@ invok ./src/foundation/scripts/nginx.sh install nginx; to test if CNI enviroment
 ## Uninstalling Contiv-VPP
 
 To uninstall the network plugin itself, 
+
 ```
 kubectl delete -f  ./iec/src/foundation/scripts/cni/contivpp/contiv-vpp.yaml
 ```
+
 or
+
 ```
 kubectl delete -f  ./iec/src/foundation/scripts/cni/contivpp/contiv-vpp-macbin.yaml
 ```
 
 In order to remove the persisted config, cleanup the bolt and ETCD storage:
+
 ```
 rm -rf /var/etcd/contiv-data
 ```
