@@ -1,9 +1,11 @@
 # Contiv-VPP Setup
 
 This document describes how to deployment IEC platform with Contiv-VPP networking on bare metal hosts.The automatic deployment script provided by IEC uses calico CNI by default. To enable Contiv-VPP network solution for Kubernetes, you need to make some minor modifications.Now the IEC only supports multiple NICs deployment, and does not support Configuring STN for the time being.In addition, the deployment methods of IEC type1 and type2 are slightly different, and will be introduced in different chapters.
+
 ## Setting up for IEC type2
 
 IEC type2 deploy on large and powerful business servers.The main installation steps as following:
+
 ### Setting up DPDK
 
 ALL port that are to be used by an DPDK aplication must be bound to the uio_pci_generic, igb_uio or vfio-pci module before the application is run, more detail info please refer [DPDK DOC][1].
@@ -41,7 +43,9 @@ The script dpdk-devbind.py in [DPDK][2] repo.
 ### Automation deployment
 
 As a minimum requirement 3 nodes are needed: jumpserver, master node and worker node. The two kinds nodes are configured by different script.
+
 * Modify default network solution
+
 ```diff
 --- a/src/foundation/scripts/config
 +++ b/src/foundation/scripts/config
@@ -54,6 +58,7 @@ As a minimum requirement 3 nodes are needed: jumpserver, master node and worker 
  #kubernetes-cni version 0.7.5/ 0.6.0
  CNI_VERSION=0.6.0
 ```
+
 * Master node configuration
 
 Initialize DEV_NAME for master node
@@ -67,6 +72,7 @@ Initialize DEV_NAME for master node
 -DEV_NAME=${4:-}
 +DEV_NAME=${4:-enp137s0f1}
 ```
+
 * Worker node configuration
 
 The same as master node, worker node need setting up DPDK and determining network adapter.
@@ -82,6 +88,7 @@ Initialize DEV_NAME for  work node
 +DEV_NAME=([10.169.40.106]="enp137s0f0")
 ```
 DEV_NAME is an associative array, list network interface device names used by contivpp. Use IP address of K8S_WORKER_GROUP as key.
+
 * Launch setup
 
 Simply start the installation script startup.sh on jumpserver:
@@ -93,9 +100,11 @@ for more details and information refer to [installation.instruction.rst][3]
 ## Setting up for IEC type1
 
 IEC type1 device is suitable for low power device.Now we choose [MACCHIATObin][4] board as the main hardware platform.
+
 ### Install MUSDK
 
 Marvell User-Space SDK ([MUSDK][5]) is a light-weight user-space I/O driver for Marvell's Embedded Networking SoC's, more detail info please refer [VPP Marvell plugin][6]
+
 ### Automation deployment
 
 * Modify default yaml
@@ -113,6 +122,7 @@ index d466831..6993006 100755
 +  kubectl apply -f "${SCRIPTS_DIR}/cni/contivpp/contiv-vpp-macbin.yaml"
  }
 ```
+
 * Configuration
 
 To configure a PP2 interface, MainVppInterface with the prefix mv-ppio- must be configured in the NodeConfig section of the deployment yaml. mv-ppio-X/Y is VPP interface name where X is PP2 device ID and Y is PPIO ID Interface needs to be assigned to MUSDK in FDT configuration and linux interface state must be up.
@@ -153,6 +163,7 @@ for more details and information refer to [installation.instruction.rst][3]
 ## Deployment Verification
 
 invok ./src/foundation/scripts/nginx.sh install nginx; to test if CNI enviroment is ready.
+
 ## Uninstalling Contiv-VPP
 
 To uninstall the network plugin itself, 
