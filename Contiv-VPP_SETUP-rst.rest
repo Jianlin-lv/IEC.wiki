@@ -22,7 +22,7 @@ Setting up DPDK
 ALL port that are to be used by an DPDK aplication must be bound to the
 uio\_pci\_generic, igb\_uio or vfio-pci module before the application is
 run, more detail info please refer `DPDK
-DOC <https://doc.dpdk.org/guides/linux_gsg/linux_drivers.html#binding-and-unbinding-network-ports-to-from-the-kernel-modules>`__.
+DOC`_.
 
 The following guide will use vfio-pci. Load kernel module
 
@@ -57,7 +57,7 @@ In this example, enp137s0f1 used by vpp and binding to kernel module:
     $ sudo ~/dpdk/usertools/dpdk-devbind.py --bind=vfio-pci enp137s0f1
 
 The script dpdk-devbind.py in
-`DPDK <https://github.com/DPDK/dpdk/blob/master/usertools/dpdk-devbind.py>`__
+`DPDK`_
 repo.
 
 Automation deployment
@@ -124,23 +124,22 @@ Simply start the installation script startup.sh on jumpserver:
     jenkins@jumpserver:~/iec/src/foundation/scripts$ ./startup.sh
 
 for more details and information refer to
-`installation.instruction.rst <https://gerrit.akraino.org/r/gitweb?p=iec.git;a=blob;f=docs/release/installation/installation.instruction.rst;hb=HEAD>`__
+`installation.instruction.rst`_
 
 Setting up for IEC type1
 ------------------------
 
 IEC type1 device is suitable for low power device.Now we choose
-`MACCHIATObin <http://macchiatobin.net>`__ board as the main hardware
+`MACCHIATObin`_ board as the main hardware
 platform.
 
 Install MUSDK
 ~~~~~~~~~~~~~
 
 Marvell User-Space SDK
-(`MUSDK <https://github.com/MarvellEmbeddedProcessors/musdk-marvell>`__)
+(`MUSDK`_)
 is a light-weight user-space I/O driver for Marvell's Embedded
-Networking SoC's, more detail info please refer `VPP Marvell
-plugin <https://github.com/FDio/vpp/blob/master/src/plugins/marvell/README.md>`__
+Networking SoC's, more detail info please refer `VPP Marvell plugin`_
 
 Automation deployment
 ~~~~~~~~~~~~~~~~~~~~~
@@ -207,7 +206,7 @@ Simply start the installation script startup.sh on jumpserver:
     jenkins@jumpserver:~/iec/src/foundation/scripts$ ./startup.sh
 
 for more details and information refer to
-`installation.instruction.rst <https://gerrit.akraino.org/r/gitweb?p=iec.git;a=blob;f=docs/release/installation/installation.instruction.rst;hb=HEAD>`__
+`installation.instruction.rst`_
 
 Deployment Verification
 -----------------------
@@ -218,13 +217,13 @@ enviroment is ready.
 Uninstalling Contiv-VPP
 -----------------------
 
-To uninstall the network plugin itself,
+To uninstall the network plugin for type2:
 
 ::
 
     kubectl delete -f  ./iec/src/foundation/scripts/cni/contivpp/contiv-vpp.yaml
 
-or
+To uninstall the network plugin for type1:
 
 ::
 
@@ -237,3 +236,10 @@ storage:
 
     rm -rf /var/etcd/contiv-data
 
+.. All links go below this line
+.. _`DPDK DOC`: https://doc.dpdk.org/guides/linux_gsg/linux_drivers.html#binding-and-unbinding-network-ports-to-from-the-kernel-modules
+.. _`DPDK`: https://github.com/DPDK/dpdk/blob/master/usertools/dpdk-devbind.py
+.. _`installation.instruction.rst`: https://gerrit.akraino.org/r/gitweb?p=iec.git;a=blob;f=docs/release/installation/installation.instruction.rst;hb=HEAD
+.. _`MACCHIATObin`: http://macchiatobin.net
+.. _`MUSDK`: https://github.com/MarvellEmbeddedProcessors/musdk-marvell
+.. _`VPP Marvell plugin`: https://github.com/FDio/vpp/blob/master/src/plugins/marvell/README.md
