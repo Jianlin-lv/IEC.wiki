@@ -66,7 +66,20 @@ As a minimum requirement 3 nodes are needed: jumpserver, master node and worker 
 
 * Master node configuration
 
-Initialize DEV_NAME for master node
+Initialize DEV_NAME for master node,Instantiate the fourth argument of the setup-cni.sh script
+```diff
+--- a/src/foundation/scripts/startup.sh
++++ b/src/foundation/scripts/startup.sh
+@@ -99,7 +99,7 @@ deploy_k8s () {
+
+
+   #Deploy etcd & CNI from master node
+-  SETUP_CNI="cd iec/src/foundation/scripts && source setup-cni.sh $CLUSTER_IP $POD_NETWORK_CIDR $CNI_TYPE"
++  SETUP_CNI="cd iec/src/foundation/scripts && source setup-cni.sh $CLUSTER_IP $POD_NETWORK_CIDR $CNI_TYPE enp137s0f1"
+   sshpass -p ${K8S_MASTERPW} ssh -o StrictHostKeyChecking=no ${HOST_USER}@${K8S_MASTER_IP} ${SETUP_CNI}
+   SETUP_HELM="cd iec/src/foundation/scripts && source helm.sh"
+
+```
 
 ```diff
 --- a/src/foundation/scripts/setup-cni.sh
