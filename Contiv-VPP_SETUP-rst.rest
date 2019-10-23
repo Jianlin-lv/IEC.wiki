@@ -83,6 +83,7 @@ worker node. The two kinds nodes are configured by different script.
 Initialize DEV_NAME for master node,Instantiate the fourth argument of the setup-cni.sh script
 
 .. code:: diff
+
     --- a/src/foundation/scripts/startup.sh
     +++ b/src/foundation/scripts/startup.sh
     @@ -99,7 +99,7 @@ deploy_k8s () {
