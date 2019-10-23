@@ -81,6 +81,7 @@ worker node. The two kinds nodes are configured by different script.
 -  Master node configuration
 
 Initialize DEV_NAME for master node,Instantiate the fourth argument of the setup-cni.sh script
+
 .. code:: diff
 
     --- a/src/foundation/scripts/startup.sh
