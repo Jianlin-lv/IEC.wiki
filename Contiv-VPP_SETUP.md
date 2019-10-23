@@ -76,8 +76,8 @@ Initialize DEV_NAME for master node,Instantiate the fourth argument of the setup
 +  SETUP_CNI="cd iec/src/foundation/scripts && source setup-cni.sh $CLUSTER_IP $POD_NETWORK_CIDR $CNI_TYPE enp137s0f1"
    sshpass -p ${K8S_MASTERPW} ssh -o StrictHostKeyChecking=no ${HOST_USER}@${K8S_MASTER_IP} ${SETUP_CNI}
    SETUP_HELM="cd iec/src/foundation/scripts && source helm.sh"
-
 ```
+The modified result is as follows
 
 ```diff
 --- a/src/foundation/scripts/setup-cni.sh
