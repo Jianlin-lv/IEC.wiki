@@ -71,8 +71,6 @@ Initialize DEV_NAME for master node,Instantiate the fourth argument of the setup
 --- a/src/foundation/scripts/startup.sh
 +++ b/src/foundation/scripts/startup.sh
 @@ -99,7 +99,7 @@ deploy_k8s () {
-
-
    #Deploy etcd & CNI from master node
 -  SETUP_CNI="cd iec/src/foundation/scripts && source setup-cni.sh $CLUSTER_IP $POD_NETWORK_CIDR $CNI_TYPE"
 +  SETUP_CNI="cd iec/src/foundation/scripts && source setup-cni.sh $CLUSTER_IP $POD_NETWORK_CIDR $CNI_TYPE enp137s0f1"
